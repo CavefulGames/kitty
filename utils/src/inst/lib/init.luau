@@ -1,5 +1,6 @@
 -- heavily inspired by https://github.com/Sleitnick/RbxUtil/blob/main/modules/tree/init.luau
 
+local asciitable = require(script.Parent.roblox_packages.asciitable)
 local observers = require(script.Parent.roblox_packages.observers)
 local utils = require(script.utils)
 local SEPARATOR = require(script.SEPARATOR)
@@ -117,6 +118,32 @@ function inst.waitFor(
 	end
 
 	return instance
+end
+
+function inst.tree(instance: typeof(InstanceType:type())): string
+	assert(InstanceType(instance))
+
+	local function deep_print_format(tab: { Instance | { Instance } }): { any }
+		local result: { any } = {}
+
+		for i=1, #tab do
+			local v = tab[i]
+
+			if typeof(v) == "table" then
+				table.insert(result, deep_print_format(v))
+				continue
+			end
+
+			table.insert(result, utils.print(v))
+		end
+
+		return result
+	end
+
+	return asciitable.tree(
+		utils.print(instance),
+		deep_print_format(instance:GetDescendants())
+	)
 end
 
 inst.print = utils.print
