@@ -123,26 +123,29 @@ end
 function inst.tree(instance: typeof(InstanceType:type())): string
 	assert(InstanceType(instance))
 
-	local function deep_print_format(tab: { Instance | { Instance } }): { any }
-		local result: { any } = {}
+	local function deep_print_format(tab: { Instance }): { [string]: any }
+		local result: { [string]: any } = {}
 
 		for i=1, #tab do
 			local v = tab[i]
-
-			if typeof(v) == "table" then
-				table.insert(result, deep_print_format(v))
+			
+			local childs = v:GetChildren()
+			
+			if #childs == 0 then
+				result[v.Name] = v.ClassName
 				continue
 			end
 
-			table.insert(result, utils.print(v))
+			result[v.Name] = deep_print_format(childs)
 		end
 
 		return result
 	end
 
+	
 	return asciitable.tree(
 		utils.print(instance),
-		deep_print_format(instance:GetDescendants())
+		deep_print_format(instance:GetChildren())
 	)
 end
 
