@@ -28,4 +28,4 @@ rojo = { name = "pesde/rojo", version = "^7.4.4", target = "lune" }
 [dependencies]
 observers = { wally = "wally#sleitnick/observers", version = "^0.3.4" }
 greentea = { name = "corecii/greentea", version = "^0.4.11" }
-asciitable = { name = "kimpure/asciitable", version = "^0.2.4" }
+asciitable = { name = "kimpure/asciitable", version = "^0.3.1" }
